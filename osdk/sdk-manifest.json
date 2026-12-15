@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-772-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7721",
+  "ontologySha256": "b99aa5d2e4fcae2a88c587b5c39ee57e21a1e08de34e09be7bb6532bd55c4ae8",
+  "ontologyMetadataSha256": "e5fd5f04f7c7e99259a99f34892d3b6b0b31bb06e3f0ab2fb99844c1b3f4ed21",
+  "sdkTreeSha256": "380b51bb5327805c0dc0c883359ea47120ded0bced68fc904b6096b626d462f5",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5bcf3d5926cfe864b1d399fd2f644ef26d58197dd6eb55ffdbe810708b39a8b6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a4f4ae85ea7658ce325c680156eb32e42d0f796413b1ad02991b8ef74df904de"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3aff632ea559121fc28caec4b15258752e89696e19be28a64f713cee111bf974"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyQualifiedOperator.ts",
+      "sha256": "30bb796b310ce272e3ea31caa2a19dae01aedf3c9f619b438d64af8fd88e2cb7"
+    },
+    {
+      "path": "sdk/ontology/actions/completeReconciliation.ts",
+      "sha256": "639503ecdf56d41480c280187c66f1cbcb5bebeb2d0e5d543d78cc85036fcbb8"
+    },
+    {
+      "path": "sdk/ontology/actions/executeLiabilityWaiver.ts",
+      "sha256": "f2bf4f0db3f3ef78a584240b92c9b62622e5fb402fbdaf86c42e58b6d6221789"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateRentalAgreement.ts",
+      "sha256": "22c8106fa4258fc1df918660817eabee6404413212903b1a3603cd3e5fc08859"
+    },
+    {
+      "path": "sdk/ontology/actions/performSafetyInspection.ts",
+      "sha256": "fde2db71c98cf9b77446ef9056eec2b68dbd2f842e5efb205aeafaf9e2e79fa8"
+    },
+    {
+      "path": "sdk/ontology/actions/registerRentalEquipment.ts",
+      "sha256": "63c7932d3d121aa599f8e9cee06be2e1859b0336e70b382ba4328156d7103671"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c1da65f91140c338c2fd184380b3c708c1d9fe5960612437971d266afcb643fd"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "aa6aa24378d4a4fe033bc3ac6af0ba62c4d04c8a58d74bd0432db7e96305b8e8"
+    },
+    {
+      "path": "sdk/ontology/objects/LiabilityWaiver.ts",
+      "sha256": "0f06f02bc13c843c72d71dd638f81bab8cf892f4cd00e1db5343cc34b18322d0"
+    },
+    {
+      "path": "sdk/ontology/objects/QualifiedOperator.ts",
+      "sha256": "ae18e6c95eb2e077ca524d5a68afa6b4fa0b32d7c816a3d23879fcb2553ae6b6"
+    },
+    {
+      "path": "sdk/ontology/objects/ReconciliationRecord.ts",
+      "sha256": "7c23e0053c24eb372d1857a15fee88d67b2c8b46624ab6f8a7d1abced1b28455"
+    },
+    {
+      "path": "sdk/ontology/objects/RentalAgreement.ts",
+      "sha256": "402fabf178f9fcc350ffc243bdc206109c81cd807737afef8279e5f1126bd4bd"
+    },
+    {
+      "path": "sdk/ontology/objects/RentalEquipment.ts",
+      "sha256": "feed0d1cad71080b93f076fb79642d3470220ca441410ee9737ed46c761535b1"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyInspectionRecord.ts",
+      "sha256": "8a105b5c8c984d0f2c40761da33db5c831896d7c68fcc2635048087d39e87602"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

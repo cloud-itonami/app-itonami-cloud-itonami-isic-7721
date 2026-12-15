@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7721
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.recreationalgoodsrentalops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7721")
+  (:iri-base "https://itonami.cloud/ns/recreational-goods-rental-ops#")
+
+  (class :recreational-goods-rental-ops/RentalEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:recreational-goods-rental-ops/DomainGovernedArtifact])
+    (:primary-key :recreational-goods-rental-ops/entityId)
+    (:required [:recreational-goods-rental-ops/entityId :recreational-goods-rental-ops/equipmentCategory :recreational-goods-rental-ops/manufacturer :recreational-goods-rental-ops/modelDesignation :recreational-goods-rental-ops/lastInspectionDate :recreational-goods-rental-ops/inspectionStatus :recreational-goods-rental-ops/dailyRentalRate])
+    (:invariant "A RentalEquipment with inspectionStatus equal to 'fail' or lastInspectionDate older than 365 days must have isAvailable set to false.")
+    (:meaning "Ensures every rental equipment item has a valid, non-expired safety inspection before being made available for rent."))
+
+  (class :recreational-goods-rental-ops/RentalAgreement
+    (:extends [:kotoba/Resource])
+    (:implements [:recreational-goods-rental-ops/DomainGovernedArtifact])
+    (:primary-key :recreational-goods-rental-ops/entityId)
+    (:required [:recreational-goods-rental-ops/entityId :recreational-goods-rental-ops/renterIdentityRef :recreational-goods-rental-ops/startDate :recreational-goods-rental-ops/endDate :recreational-goods-rental-ops/totalCharged :recreational-goods-rental-ops/waiverSigned :recreational-goods-rental-ops/agreementStatus])
+    (:invariant "A RentalAgreement with agreementStatus 'active' must have waiverSigned true and a linked LiabilityWaiver with riskAcknowledged true.")
+    (:meaning "Guarantees that no rental agreement proceeds without a signed waiver of appropriate scope."))
+
+  (class :recreational-goods-rental-ops/SafetyInspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:recreational-goods-rental-ops/DomainGovernedArtifact])
+    (:primary-key :recreational-goods-rental-ops/entityId)
+    (:required [:recreational-goods-rental-ops/entityId :recreational-goods-rental-ops/inspectionType :recreational-goods-rental-ops/inspectorIdentityRef :recreational-goods-rental-ops/roboticsAssisted :recreational-goods-rental-ops/defectsFound :recreational-goods-rental-ops/inspectionResult :recreational-goods-rental-ops/inspectionTimestamp])
+    (:invariant "A SafetyInspectionRecord may only be created by a QualifiedOperator whose activeStatus is true and certificationLevel is at least 'basic'.")
+    (:meaning "Restricts inspection actions to certified and active operators only."))
+
+  (class :recreational-goods-rental-ops/LiabilityWaiver
+    (:extends [:kotoba/Resource])
+    (:implements [:recreational-goods-rental-ops/DomainGovernedArtifact])
+    (:primary-key :recreational-goods-rental-ops/entityId)
+    (:required [:recreational-goods-rental-ops/entityId :recreational-goods-rental-ops/waiverVersion :recreational-goods-rental-ops/signedAt :recreational-goods-rental-ops/riskAcknowledged :recreational-goods-rental-ops/emergencyContactProvided :recreational-goods-rental-ops/waiverScope])
+    (:invariant "A ReconciliationRecord with damageAssessment 'major' must not have disputeFlagged false, and depositAmount must be non-negative.")
+    (:meaning "Prevents disputes from being silently resolved and ensures deposit amounts are consistent with damage assessments."))
+
+  (class :recreational-goods-rental-ops/ReconciliationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:recreational-goods-rental-ops/DomainGovernedArtifact])
+    (:primary-key :recreational-goods-rental-ops/entityId)
+    (:required [:recreational-goods-rental-ops/entityId :recreational-goods-rental-ops/reconciliationType :recreational-goods-rental-ops/depositAmount :recreational-goods-rental-ops/damageAssessment :recreational-goods-rental-ops/reconciledAt :recreational-goods-rental-ops/disputeFlagged])
+    (:invariant "Every SafetyInspectionRecord must have a non-null roboticsAssisted boolean value and a non-null inspectorIdentityRef.")
+    (:meaning "Maintains an auditable record of whether robotics assistance was used during inspection for compliance and liability purposes."))
+
+  (class :recreational-goods-rental-ops/QualifiedOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:recreational-goods-rental-ops/DomainGovernedArtifact])
+    (:primary-key :recreational-goods-rental-ops/entityId)
+    (:required [:recreational-goods-rental-ops/entityId :recreational-goods-rental-ops/operatorName :recreational-goods-rental-ops/certificationLevel :recreational-goods-rental-ops/certifiedAt :recreational-goods-rental-ops/activeStatus :recreational-goods-rental-ops/roboticsProficiency])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A person qualified to perform equipment safety inspections and manage rental operations."))
+
+  (relation :recreational-goods-rental-ops/equipmentInspectedBy
+    (:from :recreational-goods-rental-ops/SafetyInspectionRecord)
+    (:to :recreational-goods-rental-ops/RentalEquipment)
+    (:foreign-key :recreational-goods-rental-ops/entityId))
+
+  (relation :recreational-goods-rental-ops/agreementCoversEquipment
+    (:from :recreational-goods-rental-ops/RentalAgreement)
+    (:to :recreational-goods-rental-ops/RentalEquipment)
+    (:foreign-key :recreational-goods-rental-ops/entityId))
+
+  (relation :recreational-goods-rental-ops/agreementRequiresWaiver
+    (:from :recreational-goods-rental-ops/RentalAgreement)
+    (:to :recreational-goods-rental-ops/LiabilityWaiver)
+    (:foreign-key :recreational-goods-rental-ops/entityId))
+
+  (relation :recreational-goods-rental-ops/operatorPerformedInspection
+    (:from :recreational-goods-rental-ops/QualifiedOperator)
+    (:to :recreational-goods-rental-ops/SafetyInspectionRecord)
+    (:foreign-key :recreational-goods-rental-ops/entityId))
+
+  (relation :recreational-goods-rental-ops/agreementReconciledBy
+    (:from :recreational-goods-rental-ops/RentalAgreement)
+    (:to :recreational-goods-rental-ops/ReconciliationRecord)
+    (:foreign-key :recreational-goods-rental-ops/entityId))
+
+  (action :recreational-goods-rental-ops/register-rental-equipment
+    (:target :recreational-goods-rental-ops/RentalEquipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new recreational or sports good item into the rental inventory."))
+
+  (action :recreational-goods-rental-ops/initiate-rental-agreement
+    (:target :recreational-goods-rental-ops/RentalAgreement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new rental agreement linking a renter to selected equipment."))
+
+  (action :recreational-goods-rental-ops/perform-safety-inspection
+    (:target :recreational-goods-rental-ops/SafetyInspectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a robotics-assisted or manual safety inspection on equipment."))
+
+  (action :recreational-goods-rental-ops/execute-liability-waiver
+    (:target :recreational-goods-rental-ops/LiabilityWaiver)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the renter's signature on the liability waiver for the rental."))
+
+  (action :recreational-goods-rental-ops/complete-reconciliation
+    (:target :recreational-goods-rental-ops/ReconciliationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize the checkout or return reconciliation including deposit and damage assessment."))
+
+  (action :recreational-goods-rental-ops/certify-qualified-operator
+    (:target :recreational-goods-rental-ops/QualifiedOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register or renew a qualified operator's certification for inspection duties."))
+
+)
